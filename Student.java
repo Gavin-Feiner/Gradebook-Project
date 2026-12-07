@@ -9,8 +9,8 @@ package com.mycompany.grademanagementproject;
  * @author Gavin Feiner
  */
 public class Student {
-    String studentName;
-    String studentClass;
+    private String studentName;
+    private String studentClass;
     Student(){
         studentName = "";
         studentClass = "";

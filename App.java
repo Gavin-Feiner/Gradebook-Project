@@ -12,6 +12,10 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 import javafx.scene.control.*;
 import javafx.geometry.HPos;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.paint.Color;
 
 
 
@@ -34,6 +38,8 @@ public class App extends Application
     final Filters filter = new Filters();
     final Font headerFont = new Font(15);
     final Stage mainStage = new Stage();
+    final Alert blankInputWarning = new Alert(AlertType.WARNING);
+    final Button backButton = new Button("<-----");
 
     @Override
     public void start(Stage stage) 
@@ -91,19 +97,32 @@ public class App extends Application
         page2FinishButton.setLayoutX(400);
         page2FinishButton.setLayoutY(300);
         
+        backButton.setLayoutX(70);
+        backButton.setLayoutY(300);
+        backButton.setOnAction(this::processBackButton);
+        
         page2FinishButton.setOnAction(e -> {
-            String studentName = studentNameField.getText();
-            String assignmentName = assignmentNameField.getText();
-            String className = classField.getText();
-            float correctPoints = Float.parseFloat(pointsEarnedField.getText());
-            float totalPoints = Float.parseFloat(totalPointsField.getText());
-            filter.createAssignment(studentName, assignmentName, className, correctPoints, totalPoints);
-            setPage1();
+            if (studentNameField.getText().isBlank() || assignmentNameField.getText().isBlank() || classField.getText().isBlank() || pointsEarnedField.getText().isBlank() || totalPointsField.getText().isBlank())
+            {
+               blankInputWarning.setContentText("Please make sure none of the input boxes are left blank.");
+               blankInputWarning.showAndWait();
+            }
+            else
+            {
+                String studentName = studentNameField.getText();
+                String assignmentName = assignmentNameField.getText();
+                String className = classField.getText();
+                float correctPoints = Float.parseFloat(pointsEarnedField.getText());
+                float totalPoints = Float.parseFloat(totalPointsField.getText());
+                filter.createAssignment(studentName, assignmentName, className, correctPoints, totalPoints);
+                setPage1(); 
+            }
         });
         
         
-        Group page2Layout = new Group(page2Header, page2Pane, page2FinishButton);
-        Scene page2Scene = new Scene(page2Layout, 500, 350);
+        Group page2Layout = new Group(page2Header, page2Pane, page2FinishButton, backButton);
+        Scene page2Scene = new Scene(page2Layout, 500, 350, Color.LIGHTGRAY);
+        mainStage.setTitle("Gradebook: Enter Grades");
         mainStage.setScene(page2Scene);
         mainStage.show();
     }
@@ -142,7 +161,7 @@ public class App extends Application
         page3Pane.setLayoutY(130);
         page3Pane.setVgap(7);
         
-        Button backButton = new Button("<-----");
+        
         backButton.setLayoutX(400);
         backButton.setLayoutY(300);
         backButton.setOnAction(this::processBackButton);
@@ -153,7 +172,8 @@ public class App extends Application
         studentField.setOnAction(e -> {
             String studentName = studentField.getText();
             Group page4Layout = new Group(page4Header, backButton, filter.Filter(1, studentName));
-            Scene page4Scene = new Scene(page4Layout, 500, 350);
+            Scene page4Scene = new Scene(page4Layout, 500, 350, Color.LIGHTGRAY);
+            mainStage.setTitle("Gradebook: By Student");
             mainStage.setScene(page4Scene);
             mainStage.show();
         });
@@ -161,7 +181,7 @@ public class App extends Application
         classField.setOnAction(e -> {
             String className = classField.getText();
             Group page4Layout = new Group(page4Header, backButton, filter.Filter(2, className));
-            Scene page4Scene = new Scene(page4Layout, 500, 350);
+            Scene page4Scene = new Scene(page4Layout, 500, 350, Color.LIGHTGRAY);
             mainStage.setScene(page4Scene);
             mainStage.show();
             
@@ -170,20 +190,23 @@ public class App extends Application
         assignmentField.setOnAction(e -> {
             String assignmentName = assignmentField.getText();
             Group page4Layout = new Group(page4Header, backButton, filter.Filter(3, assignmentName));
-            Scene page4Scene = new Scene(page4Layout, 500, 350);
+            Scene page4Scene = new Scene(page4Layout, 500, 350, Color.LIGHTGRAY);
+            mainStage.setTitle("Gradebook: By Assignment");
             mainStage.setScene(page4Scene);
             mainStage.show();
         });
         
         allGradesButton.setOnAction(e -> {
             Group page4Layout = new Group(page4Header, backButton, filter.Filter(4, "filler"));
-            Scene page4Scene = new Scene(page4Layout, 500, 350);
+            Scene page4Scene = new Scene(page4Layout, 500, 350, Color.LIGHTGRAY);
+            mainStage.setTitle("Gradebook: All Grades");
             mainStage.setScene(page4Scene);
             mainStage.show();
         });
         
         Group page3Layout = new Group(page3Header, page3Pane, backButton);
-        Scene page3Scene = new Scene(page3Layout, 500, 350);
+        Scene page3Scene = new Scene(page3Layout, 500, 350, Color.LIGHTGRAY);
+        mainStage.setTitle("Gradebook: View Grades");
         mainStage.setScene(page3Scene);
         mainStage.show();
     }
@@ -207,7 +230,8 @@ public class App extends Application
         viewGradesButton.setLayoutY(175);
         
         Group page1Layout = new Group(page1Text, addAssignmentButton, viewGradesButton);
-        Scene page1Scene = new Scene(page1Layout, 500, 350);
+        Scene page1Scene = new Scene(page1Layout, 500, 350, Color.LIGHTGRAY);
+        mainStage.setTitle("Gradebook: Home");
         mainStage.setScene(page1Scene);
         mainStage.show();
     }

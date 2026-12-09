@@ -14,6 +14,7 @@ import javafx.geometry.Pos;
  *
  * @author Gavin Feiner
  */
+
 public class Filters
 {   
     private ArrayList<Student> students = new ArrayList<Student>();
@@ -264,5 +265,33 @@ public class Filters
         students.add(student);
         assignments.add(assignment);
         
+    }
+    
+    public String removeAssignment(String studentName, String className, String assignmentName)
+    {
+        int index = 0;
+        int originalListLength = students.size();
+        int removed = 0;
+        for (int i = 0; i < originalListLength; i++)
+        {
+            if(assignments.get(index).getAssignmentName().equals(assignmentName) && students.get(index).getStudentClass().equals(className) && students.get(index).getStudentName().equals(studentName))
+            {
+                assignments.remove(index);
+                students.remove(index);
+                removed++;
+            }
+            else
+            {
+                index++;
+            }
+        }
+        if(removed == 0)
+        {
+            return "No assignment with desired fields has been found";
+        }
+        else
+        {
+            return "Successfully removed " + removed + " assignments";
+        }
     }
 }

@@ -10,6 +10,7 @@ import java.text.DecimalFormat;
  *
  * @author Gavin Feiner
  */
+
 public class Assignment {
     private float totalPoints;
     private float correctPoints;

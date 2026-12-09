@@ -8,6 +8,7 @@ package com.mycompany.grademanagementproject;
  *
  * @author Gavin Feiner
  */
+
 public class Student {
     private String studentName;
     private String studentClass;

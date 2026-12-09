@@ -3,10 +3,32 @@ This project is a very simple grade management GUI system.
 
 The user is able to navigate pages by clicking buttons and inputting text into text fields.
 
-The first page serves as a main hub, where the user will either be able to choose to input a new grade, or view previously inputted grades.
+Home Page:
+1. Switch to "Enter Grades" page by clicking the "Add an Assignment" button
+2. Switch to "View Grades" page by clicking the "Remove an Assignment" button
+3. Switch to "Remove Grades" page by clicking the "View Grades" button
 
-If the user inputs a new grade, they will have to fill out all the text fields with valid inputs (Strings for assignment, class, and student names; floats/ints for total points and points correct). Once all inputs are valid, it will return the user to the main hub, where they will be able to input another grade or look at all of the grades.
+Enter Grades Page:
+1. Input the student name, assignment name, class name, number of correct points, and total points for a grade to add to the list
+2. All the fields must be filled out to add an assignment
+3. Press the "Finish" button to submit all fields
+4. Click the back arrow "<-----" to go back to the home page
 
-If the user wants to view grades, they will be able to filter by a specific student, class, or assignment by typing in the text fields, or if they want to view all grades, they will be able to do so by clicking a button.
+Remove Grades Page:
+1. Enter the student name, assignment name, and class name of an assignment to remove it
+2. All fields must be an exact match to remove the assignment
+3. All copies of a grade will be removed if they have a matching student name, assignment name, and class name
+4. Press the "Finish" button to submit all fields
+5. Click the back arrow "<-----" to go back to the home page
 
-Both the page where the user can filter the grades that they want to view and the page containing the grades have a back button to return to the main hub.
+View Grades Page:
+1. Enter a student into the student field to filter all grades for that student
+2. Enter an assignment into the assignment field to filter all grades for that assignment
+3. Enter a class into the class field to filter all grades for that class
+4. Press the enter key to submit a value into the student, assignment, or class field
+5. Press the "View All Grades" button to view a list of all grades
+6. Click the back arrow "<-----" to go back to the home page
+
+Grades Table:
+1. Look at all the grades for the previous filter
+2. Click the back arrow "<-----" to go back to the home page

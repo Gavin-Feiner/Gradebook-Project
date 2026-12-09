@@ -1,0 +1,52 @@
+Implementation Manual
+
+Student Class:
+1. setStudentName():
+  Sets the student name
+2. setClassName():
+  Sets the class name
+3. getStudentName():
+  Returns the student name
+4. getClassName():
+  Returns the class name
+
+Assignment Class:
+1. calculateGrade():
+  Calculates the grade as a percentage
+2. setCorrectPoints():
+  Sets the number of points the student got correct
+3. setTotalPoints():
+  Sets the total number of points for an assignment
+4. setAssignmentName():
+  Sets the name of the assignment
+5. getAssignmentName():
+  Returns the name of the assignment
+6. getTotalPoints():
+  Returns the total number of points for an assignment
+7. getCorrectPoints():
+  Returns the number of points the student got correct
+
+
+Filters Class:
+1. Filter():
+  Creates a GridPane for the main app to display based on user input
+2. createAssignment():
+  Creates an assignment in the assignments and students lists with the Assignment and Student classes
+3. removeAssignment():
+  Removes an assignment from the assignments and students list
+
+App Class:
+1. start()
+  Sets the page to the home page using the setPage1() method
+2. main()
+  Launches the application
+3. processAddAssignmentButton()
+  Processes the addAssignmentButton, which sets the page to the "Enter Grades" page
+4. processViewGradesButton()
+  Processes the viewGradesButton, which uses the Filter() method of the Filters class to display a GridPane on a different page depending on user input
+5. processRemoveAssignmentButton()
+  Processes the removeAssignmentButton, which uses the removeAssignment() method of the Filters class to remove an assignment
+6. setPage1()
+  Sets the page to the homepage
+7. processBackButton()
+  Calls the setPage1() method
